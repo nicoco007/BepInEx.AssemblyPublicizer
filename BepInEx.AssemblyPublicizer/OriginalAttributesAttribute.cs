@@ -2,9 +2,8 @@ using System.Collections.Generic;
 using AsmResolver.DotNet;
 using AsmResolver.DotNet.Code.Cil;
 using AsmResolver.DotNet.Signatures;
-using AsmResolver.DotNet.Signatures.Types;
 using AsmResolver.PE.DotNet.Cil;
-using AsmResolver.PE.DotNet.Metadata.Tables.Rows;
+using AsmResolver.PE.DotNet.Metadata.Tables;
 
 namespace BepInEx.AssemblyPublicizer;
 
@@ -37,15 +36,15 @@ internal class OriginalAttributesAttribute
 
         foreach (var pair in _typeNames)
         {
-            var attributesType = _attributesTypes[pair.Key] = corLibScope.CreateTypeReference("System.Reflection", pair.Value).ImportWith(module.DefaultImporter).ToTypeSignature();
+            var attributesType = _attributesTypes[pair.Key] = corLibScope.CreateTypeReference("System.Reflection", pair.Value).ImportWith(module.DefaultImporter).ToTypeSignature(isValueType: true);
 
             var constructorDefinition = new MethodDefinition(".ctor",
                 MethodAttributes.HideBySig | MethodAttributes.SpecialName | MethodAttributes.RuntimeSpecialName | MethodAttributes.Public,
-                MethodSignature.CreateInstance(module.CorLibTypeFactory.Void, attributesType)
+                MethodSignature.CreateInstance(module.CorLibTypeFactory.Void, [attributesType])
             );
             Type.Methods.Add(constructorDefinition);
 
-            var body = constructorDefinition.CilMethodBody = new CilMethodBody(constructorDefinition);
+            var body = constructorDefinition.CilMethodBody = new CilMethodBody();
             body.Instructions.Add(CilOpCodes.Ldarg_0);
             body.Instructions.Add(CilOpCodes.Call, baseConstructorReference);
             body.Instructions.Add(CilOpCodes.Ret);

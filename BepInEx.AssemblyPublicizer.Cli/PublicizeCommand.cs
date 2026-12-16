@@ -1,5 +1,4 @@
 using System.CommandLine;
-using System.CommandLine.NamingConventionBinder;
 using System.Diagnostics;
 using Serilog;
 
@@ -7,27 +6,45 @@ namespace BepInEx.AssemblyPublicizer.Cli;
 
 public sealed class PublicizeCommand : RootCommand
 {
-    public PublicizeCommand()
+    private readonly Argument<FileSystemInfo[]> _input = new Argument<FileSystemInfo[]>("input") { Arity = ArgumentArity.OneOrMore }.AcceptExistingOnly();
+    private readonly Option<string?> _output = new Option<string?>("--output", "-o").AcceptLegalFilePathsOnly();
+    private readonly Option<PublicizeTarget> _target = new("--target") { Description = "Targets for publicizing", DefaultValueFactory = _ => PublicizeTarget.All };
+    private readonly Option<bool> _publicizeCompilerGenerated = new("--publicize-compiler-generated") { Description = "Publicize compiler generated types and members" };
+    private readonly Option<bool> _dontAddAttribute = new("--dont-add-attribute") { Description = "Skip injecting OriginalAttributes attribute" };
+    private readonly Option<bool> _strip = new("--strip") { Description = "Strips all method bodies by setting them to `throw null;`" };
+    private readonly Option<bool> _stripOnly = new("--strip-only") { Description = "Strips without publicizing, equivalent to `--target None --strip`" };
+    private readonly Option<bool> _removeReadonly = new("--remove-readonly") { Description = "Remove `readonly` from instance fields" };
+    private readonly Option<bool> _overwrite = new("--overwrite", "-f") { Description = "Overwrite existing files instead appending a postfix" };
+    private readonly Option<bool> _disableParallel = new("--disable-parallel") { Description = "Don't publicize in parallel" };
+
+    public PublicizeCommand() : base("Publicize given assemblies")
     {
-        Name = "assembly-publicizer";
-        Description = "Publicize given assemblies";
+        Add(_input);
+        Add(_output);
+        Add(_target);
+        Add(_publicizeCompilerGenerated);
+        Add(_dontAddAttribute);
+        Add(_strip);
+        Add(_stripOnly);
+        Add(_removeReadonly);
+        Add(_overwrite);
+        Add(_disableParallel);
 
-        Add(new Argument<FileSystemInfo[]>("input") { Arity = ArgumentArity.OneOrMore }.ExistingOnly());
-        Add(new Option<string?>(new[] { "--output", "-o" }).LegalFilePathsOnly());
-        Add(new Option<PublicizeTarget>("--target", () => PublicizeTarget.All, "Targets for publicizing"));
-        Add(new Option<bool>("--publicize-compiler-generated", "Publicize compiler generated types and members"));
-        Add(new Option<bool>("--dont-add-attribute", "Skip injecting OriginalAttributes attribute"));
-        Add(new Option<bool>("--strip", "Strips all method bodies by setting them to `throw null;`"));
-        Add(new Option<bool>("--strip-only", "Strips without publicizing, equivalent to `--target None --strip`"));
-        Add(new Option<bool>("--remove-readonly", "Remove `readonly` from instance fields"));
-        Add(new Option<bool>(new[] { "--overwrite", "-f" }, "Overwrite existing files instead appending a postfix"));
-        Add(new Option<bool>("--disable-parallel", "Don't publicize in parallel"));
-
-        Handler = HandlerDescriptor.FromDelegate(Handle).GetCommandHandler();
+        SetAction(Handle);
     }
 
-    private static void Handle(FileSystemInfo[] input, string? output, PublicizeTarget target, bool publicizeCompilerGenerated, bool dontAddAttribute, bool strip, bool stripOnly, bool removeReadonly, bool overwrite, bool disableParallel)
+    private void Handle(ParseResult result)
     {
+        var input = result.GetRequiredValue(_input);
+        var output = result.GetValue(_output);
+        var target = result.GetValue(_target);
+        var publicizeCompilerGenerated = result.GetValue(_publicizeCompilerGenerated);
+        var strip = result.GetValue(_strip);
+        var stripOnly = result.GetValue(_stripOnly);
+        var removeReadonly = result.GetValue(_removeReadonly);
+        var overwrite = result.GetValue(_overwrite);
+        var disableParallel = result.GetValue(_disableParallel);
+
         var assemblies = new List<FileInfo>();
 
         foreach (var fileSystemInfo in input)

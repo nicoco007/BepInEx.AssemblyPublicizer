@@ -5,7 +5,7 @@ using AsmResolver;
 using AsmResolver.DotNet;
 using AsmResolver.DotNet.Code.Cil;
 using AsmResolver.PE.DotNet.Cil;
-using AsmResolver.PE.DotNet.Metadata.Tables.Rows;
+using AsmResolver.PE.DotNet.Metadata.Tables;
 
 namespace BepInEx.AssemblyPublicizer;
 
@@ -15,7 +15,6 @@ public static class AssemblyPublicizer
     {
         var assembly = FatalAsmResolver.FromFile(assemblyPath);
         var module = assembly.ManifestModule ?? throw new NullReferenceException();
-        module.MetadataResolver = new DefaultMetadataResolver(NoopAssemblyResolver.Instance);
 
         Publicize(assembly, options);
         module.FatalWrite(outputPath);
@@ -49,7 +48,7 @@ public static class AssemblyPublicizer
                 if (!methodDefinition.HasMethodBody)
                     continue;
 
-                var newBody = methodDefinition.CilMethodBody = new CilMethodBody(methodDefinition);
+                var newBody = methodDefinition.CilMethodBody = new CilMethodBody();
                 newBody.Instructions.Add(CilOpCodes.Ldnull);
                 newBody.Instructions.Add(CilOpCodes.Throw);
                 methodDefinition.NoInlining = true;

@@ -1,5 +1,4 @@
-﻿using System.CommandLine.Builder;
-using System.CommandLine.Parsing;
+﻿using System.CommandLine;
 using BepInEx.AssemblyPublicizer.Cli;
 using Serilog;
 
@@ -10,11 +9,14 @@ Log.Logger = new LoggerConfiguration()
 
 try
 {
-    return await new CommandLineBuilder(new PublicizeCommand())
-        .UseDefaults()
-        .UseExceptionHandler((ex, _) => Log.Fatal(ex, "Exception, cannot continue!"), -1)
-        .Build()
-        .InvokeAsync(args);
+    return await new PublicizeCommand()
+        .Parse(args)
+        .InvokeAsync(new InvocationConfiguration { EnableDefaultExceptionHandler = false });
+}
+catch (Exception ex)
+{
+    Log.Fatal(ex, "Exception, cannot continue!");
+    return -1;
 }
 finally
 {

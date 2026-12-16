@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <AssemblyName>BSIPA.AssemblyPublicizer.MSBuild</AssemblyName>
         <TargetFrameworks>netstandard2.1;net472</TargetFrameworks>
@@ -16,22 +16,22 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.Build.Utilities.Core" Version="16.*"/>
-        <ProjectReference Include="..\BepInEx.AssemblyPublicizer\BepInEx.AssemblyPublicizer.csproj"/>
+        <PackageReference Include="Microsoft.Build.Utilities.Core" Version="18.13.1" />
+        <ProjectReference Include="..\BepInEx.AssemblyPublicizer\BepInEx.AssemblyPublicizer.csproj" />
 
-        <PackageReference Include="PolySharp" Version="1.13.1" PrivateAssets="all"/>
+        <PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="all" />
     </ItemGroup>
 
     <ItemGroup>
-        <Content Include="$(AssemblyName).props" Pack="true" PackagePath="build"/>
+        <Content Include="$(AssemblyName).props" Pack="true" PackagePath="build" />
 
-        <Compile Remove="IgnoresAccessChecksToAttribute.cs"/>
-        <Content Include="IgnoresAccessChecksToAttribute.cs" Pack="true" PackagePath="contentFiles/cs/any" BuildAction="Compile"/>
+        <Compile Remove="IgnoresAccessChecksToAttribute.cs" />
+        <Content Include="IgnoresAccessChecksToAttribute.cs" Pack="true" PackagePath="contentFiles/cs/any" BuildAction="Compile" />
     </ItemGroup>
 
     <Target Name="PackTaskDependencies" BeforeTargets="GenerateNuspec">
         <ItemGroup>
-            <_PackageFiles Include="bin\$(Configuration)\*\BSIPA.AssemblyPublicizer.dll;bin\$(Configuration)\*\AsmResolver*.dll">
+            <_PackageFiles Include="bin\$(Configuration)\*\BSIPA.AssemblyPublicizer.dll;bin\$(Configuration)\*\AsmResolver*.dll;bin\$(Configuration)\*\MonoMod.*.dll">
                 <PackagePath>lib%(RecursiveDir)</PackagePath>
                 <Visible>false</Visible>
                 <BuildAction>Content</BuildAction>
