@@ -1,8 +1,8 @@
 # BepInEx.AssemblyPublicizer
 
-[![NuGet](https://img.shields.io/nuget/v/BepInEx.AssemblyPublicizer?label=BepInEx.AssemblyPublicizer&logo=NuGet)](https://www.nuget.org/packages/BepInEx.AssemblyPublicizer)
-[![NuGet](https://img.shields.io/nuget/v/BepInEx.AssemblyPublicizer.MSBuild?label=BepInEx.AssemblyPublicizer.MSBuild&logo=NuGet)](https://www.nuget.org/packages/BepInEx.AssemblyPublicizer.MSBuild)
-[![NuGet](https://img.shields.io/nuget/v/BepInEx.AssemblyPublicizer.Cli?label=BepInEx.AssemblyPublicizer.Cli&logo=NuGet)](https://www.nuget.org/packages/BepInEx.AssemblyPublicizer.Cli)
+[![GitHub Packages](https://img.shields.io/github/v/tag/nicoco007/BepInEx.AssemblyPublicizer?sort=semver&label=BSIPA.AssemblyPublicizer&logo=GitHub&style=flat-square)](https://github.com/nicoco007/BepInEx.AssemblyPublicizer/pkgs/nuget/BSIPA.AssemblyPublicizer)
+[![GitHub Packages](https://img.shields.io/github/v/tag/nicoco007/BepInEx.AssemblyPublicizer?sort=semver&label=BSIPA.AssemblyPublicizer.MSBuild&logo=GitHub&style=flat-square)](https://github.com/nicoco007/BepInEx.AssemblyPublicizer/pkgs/nuget/BSIPA.AssemblyPublicizer.MSBuild)
+[![GitHub Packages](https://img.shields.io/github/v/tag/nicoco007/BepInEx.AssemblyPublicizer?sort=semver&label=BSIPA.AssemblyPublicizer.Cli&logo=GitHub&style=flat-square)](https://github.com/nicoco007/BepInEx.AssemblyPublicizer/pkgs/nuget/BSIPA.AssemblyPublicizer.Cli)
 
 Yet another assembly publicizer/stripper
 
@@ -14,7 +14,7 @@ AssemblyPublicizer.Publicize("./Test.dll", "./Test-publicized.dll");
 ```
 
 ### from console
-`dotnet tool install -g BepInEx.AssemblyPublicizer.Cli`  
+`dotnet tool install -g BSIPA.AssemblyPublicizer.Cli`  
 `assembly-publicizer ./Test.dll` - publicizes  
 `assembly-publicizer ./Test.dll --strip` - publicizes and strips method bodies  
 `assembly-publicizer ./Test.dll --strip-only` - strips without publicizing  
@@ -23,7 +23,7 @@ AssemblyPublicizer.Publicize("./Test.dll", "./Test-publicized.dll");
 ### from msbuild
 ```xml
 <ItemGroup>
-    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.2" PrivateAssets="all" />
+    <PackageReference Include="BSIPA.AssemblyPublicizer.MSBuild" Version="0.6.0" PrivateAssets="all" />
 
     <!-- Publicize directly when referencing -->
     <Reference Include=".../TestProject.dll" Publicize="true" />
