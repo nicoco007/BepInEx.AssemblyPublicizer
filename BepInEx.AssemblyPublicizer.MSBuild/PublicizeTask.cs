@@ -176,6 +176,7 @@ public class PublicizeTask : Task
         HashBool(md5, options.PublicizeCompilerGenerated);
         HashBool(md5, options.IncludeOriginalAttributesAttribute);
         HashBool(md5, options.Strip);
+        HashBool(md5, options.SkipOverridableMethods);
 
         md5.TransformFinalBlock(bytes, 0, bytes.Length);
 
