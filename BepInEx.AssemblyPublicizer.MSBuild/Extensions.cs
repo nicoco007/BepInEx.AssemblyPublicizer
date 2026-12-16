@@ -20,7 +20,7 @@ internal static class Extensions
         if (taskItem.HasMetadata(metadataName))
         {
             metadata = taskItem.GetMetadata(metadataName);
-            return true;
+            return !string.IsNullOrWhiteSpace(metadata);
         }
 
         metadata = null;
