@@ -99,6 +99,11 @@ public class PublicizeTask : Task
                 options.SkipOverridableMethods = bool.Parse(rawSkipOverridableMethods);
             }
 
+            if (optionsHolder.GetMetadata("RemoveReadonly") is { } rawRemoveReadonly && !string.IsNullOrEmpty(rawRemoveReadonly))
+            {
+                options.RemoveReadonly = bool.Parse(rawRemoveReadonly);
+            }
+
             var assemblyPath = taskItem.GetMetadata("FullPath");
             var hash = ComputeHash(File.ReadAllBytes(assemblyPath), options);
 
@@ -177,6 +182,7 @@ public class PublicizeTask : Task
         HashBool(md5, options.IncludeOriginalAttributesAttribute);
         HashBool(md5, options.Strip);
         HashBool(md5, options.SkipOverridableMethods);
+        HashBool(md5, options.RemoveReadonly);
 
         md5.TransformFinalBlock(bytes, 0, bytes.Length);
 

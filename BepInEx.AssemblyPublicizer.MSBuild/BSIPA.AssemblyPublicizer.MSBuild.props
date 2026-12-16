@@ -46,6 +46,7 @@
             <PublicizeCompilerGenerated />
             <IncludeOriginalAttributesAttribute />
             <Strip />
+            <RemoveReadonly />
         </Publicize>
     </ItemDefinitionGroup>
 

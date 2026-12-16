@@ -19,6 +19,6 @@
 
     <ItemGroup>
         <ProjectReference Include="..\TestLibrary\TestLibrary.csproj" ReferenceOutputAssembly="false"/>
-        <Reference Include="..\TestLibrary\bin\$(Configuration)\netstandard2.0\TestLibrary.dll" Publicize="true"/>
+        <Reference Include="..\TestLibrary\bin\$(Configuration)\netstandard2.0\TestLibrary.dll" Publicize="true" RemoveReadonly="true"/>
     </ItemGroup>
 </Project>

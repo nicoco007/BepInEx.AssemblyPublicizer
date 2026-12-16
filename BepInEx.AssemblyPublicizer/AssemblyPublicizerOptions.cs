@@ -12,6 +12,8 @@ public class AssemblyPublicizerOptions
 
     public bool SkipOverridableMethods { get; set; } = true;
 
+    public bool RemoveReadonly { get; set; } = false;
+
     internal bool HasTarget(PublicizeTarget target)
     {
         return (Target & target) != 0;

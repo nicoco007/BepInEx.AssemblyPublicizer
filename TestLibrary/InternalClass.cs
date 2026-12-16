@@ -7,6 +7,12 @@ internal class InternalClass
         Console.WriteLine("InternalClass.PrivateMethod");
     }
 
+    private readonly int _readonlyField = 1;
+
+    private static readonly int _staticReadonlyField = 1;
+
+    public readonly int PublicReadonlyField = 1;
+
     private int PrivateProperty => 1;
 
     private int PrivateAutoProperty { get; set; }

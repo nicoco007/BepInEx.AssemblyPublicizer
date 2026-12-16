@@ -96,7 +96,9 @@ public static class AssemblyPublicizer
                 if (fieldDefinition.IsPrivateScope)
                     continue;
 
-                if (!fieldDefinition.IsPublic)
+                var removeReadonly = options.RemoveReadonly && fieldDefinition is { IsInitOnly: true, IsStatic: false };
+
+                if (!fieldDefinition.IsPublic || removeReadonly)
                 {
                     // Skip event backing fields
                     if (eventNames.Contains(fieldDefinition.Name))
@@ -105,10 +107,14 @@ public static class AssemblyPublicizer
                     if (!options.PublicizeCompilerGenerated && fieldDefinition.IsCompilerGenerated())
                         continue;
 
-                    if (attribute != null)
-                        fieldDefinition.CustomAttributes.Add(attribute.ToCustomAttribute(fieldDefinition.Attributes & FieldAttributes.FieldAccessMask));
+                    var modifiedAttributes = FieldAttributes.FieldAccessMask;
+                    if (removeReadonly)
+                        modifiedAttributes |= FieldAttributes.InitOnly;
 
-                    fieldDefinition.Attributes &= ~FieldAttributes.FieldAccessMask;
+                    if (attribute != null)
+                        fieldDefinition.CustomAttributes.Add(attribute.ToCustomAttribute(fieldDefinition.Attributes & modifiedAttributes));
+
+                    fieldDefinition.Attributes &= ~modifiedAttributes;
                     fieldDefinition.Attributes |= FieldAttributes.Public;
                 }
             }
